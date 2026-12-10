@@ -20,7 +20,8 @@
     color: gold;
 }
 
-.hora, .links a {
+.hora,
+.links a {
     color: white;
     text-decoration: none;
 }
@@ -55,7 +56,6 @@
 
 .text p {
     font-size: smaller;
-
 }
 
 .menu {
@@ -92,6 +92,8 @@ main {
 }
 
 .hero {
+    position: relative;
+    overflow: hidden;
     background-image: linear-gradient(to right, black, goldenrod);
     color: white;
     margin: 0 5%;
@@ -104,52 +106,72 @@ main {
 }
 
 .hero-text {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
+    gap: 24px;
     width: 75%;
     justify-content: space-between;
 }
 
-.hero-text p {
-    font-size: smaller;
-    color: goldenrod;
-}
-
 .hero-text h1 {
-    font-size: 64px;
+    font-size: 96px;
+    line-height: 0.95;
 }
 
 .hero-text h3 {
     font-size: large;
     color: grey;
+    width: 60%;
 }
 
 .hero-button {
     background-color: goldenrod;
     border-radius: 32px;
-    padding: 1%;
+    padding: 1% 2%;
     width: fit-content;
 }
 
 .hero-button a {
     text-decoration: none;
+    color: white;
 }
 
-.hero-button p {
-    color: saddlebrown;
-    font-size: large;
+.hero-number {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-25%);
+    opacity: 0.4;
+}
+
+.hero-number h1 {
+    font-size: 400px;
+    line-height: 1;
+    color: #111111;
+    text-shadow:
+        -1px -1px 0 #ffffff,
+        1px -1px 0 #ffffff,
+        -1px 1px 0 #ffffff,
+        1px 1px 0 #ffffff;
 }
 
 .programacion-salas {
     padding: 3% 5%;
     display: flex;
     flex-direction: row;
-    justify-content: space-around;
+    gap: 2%;
 }
 
 .left-programacion {
     display: flex;
     flex-direction: column;
+    width: 75%;
+}
+
+.right-programacion {
+    width: 25%;
 }
 
 .programacion-header {
@@ -170,12 +192,13 @@ main {
 
 .container-salas {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(9, 1fr);
     gap: 1%;
     background-color: white;
     border-radius: 12px;
     border: 2px solid grey;
+    width: 100%;
 }
 
 .sala-hora {
@@ -239,7 +262,7 @@ main {
     justify-content: space-around;
     background-color: white;
     padding: 2%;
-    width: 50%;
+    width: 100%;
     border-radius: 12px;
     border: 2px solid grey;
 }
@@ -305,16 +328,30 @@ main {
 
 .container-peliculas {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(2, 200px);
     padding: 1% 0;
-    gap: 2%;
+    gap: 16px;
 }
 
 .pelicula {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     text-align: left;
-    padding: 16%;
+    padding: 5%;
     border-radius: 12px;
+}
+
+.pelicula::after {
+    content: "";
+    position: absolute;
+    top: 8%;
+    right: 8%;
+    width: 25%;
+    height: 45%;
+    border-radius: 50%;
 }
 
 .pelicula h3 {
@@ -328,37 +365,68 @@ main {
 }
 
 .pelicula.sal {
-    grid-column: span 4;
-    grid-row: span 4;
+    grid-column: span 5;
+    grid-row: span 2;
     background-color: darkslategrey;
 }
 
+.pelicula.sal::after {
+    width: 20%;
+    height: 40%;
+    right: 15%;
+    background-color: #e8b53c;
+}
+
 .pelicula.sinfaro {
+    grid-column: span 2;
     grid-row: span 2;
     background-color: midnightblue;
 }
 
+.pelicula.sinfaro::after {
+    width: 25%;
+    height: 20%;
+    background-color: #9aa0ff;
+}
+
 .pelicula.clara {
-    grid-column: span 2;
+    grid-column: span 3;
     background-color: hotpink;
 }
 
+.pelicula.clara::after {
+    width: 16%;
+    height: 40%;
+    background-color: #f09c7c;
+}
+
 .pelicula.hilos {
-    grid-column: span 1;
-    grid-row: span 1;
+    grid-column: span 2;
     background-color: dimgrey;
 }
 
+.pelicula.hilos::after {
+    background-color: #c8c0aa;
+}
+
 .pelicula.mirar {
-    grid-column: span 1;
-    grid-row: span 1;
+    grid-column: span 2;
     background-color: darkolivegreen;
 }
 
+.pelicula.mirar::after {
+    background-color: #d6d46c;
+}
+
 .pelicula.medianoche {
-    grid-column: span 2;
-    grid-row: span 1;
+    grid-column: span 3;
     background-color: black;
+}
+
+.pelicula.medianoche::after {
+    width: 16%;
+    height: 40%;
+    background-color: #e8b53c;
 }
 
 .sedes {
@@ -469,8 +537,8 @@ footer {
 }
 
 /* NO ME IBA EN MI PORTATIL PERO LAS MEDIDAS TIPICAS SON: 576px, 768px,992px y 1200px*/
-@media (max-width: 1000px) {
-    .text p {
+@media (max-width: 768px) {
+    .hora {
         display: none;
     }
 
@@ -478,77 +546,93 @@ footer {
         display: none;
     }
 
-    .precio-nav {
-        display: none;
+    .hero-text {
+        width: 100%;
     }
 
-    .hero {
-        margin: 0 auto;
-        max-width: 500px;
+    .hero-text h1 {
+        font-size: 64px;
+    }
+
+    .hero-text h3 {
+        width: 80%;
+    }
+
+    .hero-number h1 {
+        font-size: 260px;
     }
 
     .programacion-salas {
-        margin: 0 auto;
-    }
-
-    .programacion-header {
-        text-align: center;
-    }
-
-    .taquillas {
-        margin: 0 auto;
-    }
-
-    .salas-stadistics {
-        margin: 0 auto;
-    }
-
-    .sedes-header {
-        margin: 0 auto;
-        text-align: center;
-    }
-
-    .containers-sedes {
-        margin: 0 auto;
-        display: flex;
         flex-direction: column;
-        width: 300px;
+        gap: 24px;
+    }
+
+    .left-programacion {
+        width: 100%;
+    }
+
+    .right-programacion {
+        width: 100%;
     }
 
     .container-peliculas {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(6, 1fr);
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: none;
+        grid-auto-rows: 180px;
     }
 
     .pelicula.sal {
+        grid-column: span 6;
         grid-row: span 2;
-        grid-column: span 2;
     }
 
     .pelicula.sinfaro {
+        grid-column: span 3;
         grid-row: span 2;
-        grid-column: span 1;
     }
 
     .pelicula.clara {
+        grid-column: span 3;
         grid-row: span 1;
-        grid-column: span 1;
     }
 
     .pelicula.hilos {
+        grid-column: span 3;
         grid-row: span 1;
-        grid-column: span 1;
     }
 
     .pelicula.mirar {
-        grid-row: span 2;
-        grid-column: span 1;
+        grid-column: span 3;
+        grid-row: span 1;
     }
 
     .pelicula.medianoche {
-        grid-row: span 2;
-        grid-column: span 1;
+        grid-column: span 3;
+        grid-row: span 1;
+    }
+
+    /* círculos con tamaño fijo para que no se deformen en óvalos */
+    .pelicula.sal::after,
+    .pelicula.sinfaro::after,
+    .pelicula.clara::after,
+    .pelicula.hilos::after,
+    .pelicula.mirar::after,
+    .pelicula.medianoche::after {
+        width: 70px;
+        height: 70px;
+    }
+
+    .pelicula.sal::after {
+        width: 150px;
+        height: 150px;
+    }
+
+    .containers-sedes {
+        gap: 16px;
+    }
+
+    .container-sede {
+        flex: 1 1 45%;
     }
 }
 
@@ -557,80 +641,192 @@ footer {
         display: none;
     }
 
-    .menu {
-        display: none;
-    }
-
     .precio-nav {
         display: none;
     }
 
+    .number {
+        padding: 4px 8px;
+    }
+
+    .number h1,
+    .text h1 {
+        font-size: large;
+    }
+
+    main {
+        padding: 4%;
+    }
+
     .hero {
-        margin: 0 auto;
-        max-width: 500px;
+        margin: 0;
+        padding: 24px 20px;
     }
 
+    .hero-text h1 {
+        font-size: 44px;
+    }
+
+    .hero-text h3 {
+        width: 100%;
+    }
+
+    .hero-button {
+        padding: 12px 20px;
+    }
+
+    .hero-number {
+        top: auto;
+        bottom: 0;
+        right: 4%;
+        transform: none;
+    }
+
+    .hero-number h1 {
+        font-size: 200px;
+        opacity: 1;
+    }
+
+    /* entradas arriba, programación abajo */
     .programacion-salas {
-        margin: 0 auto;
-    }
-
-    .programacion-header {
-        text-align: center;
+        flex-direction: column-reverse;
+        gap: 24px;
+        padding: 24px 0;
     }
 
     .taquillas {
-        margin: 0 auto;
+        padding: 20px;
     }
 
-    .salas-stadistics {
-        margin: 0 auto;
+    /* la tabla cabe entera: columna de horas estrecha y filas fijas */
+    .container-salas {
+        grid-template-columns: 46px repeat(3, 1fr);
+        grid-template-rows: 48px repeat(8, 60px);
     }
 
-    .sedes-header {
-        margin: 0 auto;
-        text-align: center;
+    .sala-nombre {
+        padding: 8px 4px;
     }
 
-    .containers-sedes {
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        width: 300px;
+    .sala-nombre h4 {
+        font-size: 0.75rem;
+    }
+
+    .sala-hora {
+        padding: 4px;
+    }
+
+    .sala-hora p {
+        font-size: 0.65rem;
+    }
+
+    .sala-pelicula {
+        padding: 4px 6px;
+    }
+
+    .sala-pelicula h4 {
+        font-size: 0.7rem;
+    }
+
+    .sala-pelicula p {
+        font-size: 0.6rem;
+    }
+
+    .peliculas {
+        padding: 24px 0;
     }
 
     .container-peliculas {
-        display: grid;
         grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(6, 1fr);
+        grid-template-rows: none;
+        grid-auto-rows: 160px;
+        gap: 12px;
+    }
+
+    .pelicula {
+        padding: 16px;
+    }
+
+    .pelicula h3 {
+        font-size: medium;
+    }
+
+    .pelicula.sal h3 {
+        font-size: xx-large;
     }
 
     .pelicula.sal {
-        grid-row: span 2;
         grid-column: span 2;
+        grid-row: span 2;
     }
 
     .pelicula.sinfaro {
-        grid-row: span 2;
         grid-column: span 1;
+        grid-row: span 2;
     }
 
     .pelicula.clara {
-        grid-row: span 1;
         grid-column: span 1;
+        grid-row: span 1;
     }
 
     .pelicula.hilos {
-        grid-row: span 1;
         grid-column: span 1;
+        grid-row: span 1;
     }
 
     .pelicula.mirar {
-        grid-row: span 2;
         grid-column: span 1;
+        grid-row: span 2;
     }
 
     .pelicula.medianoche {
-        grid-row: span 2;
         grid-column: span 1;
+        grid-row: span 2;
+    }
+
+    .pelicula.sal::after,
+    .pelicula.sinfaro::after,
+    .pelicula.clara::after,
+    .pelicula.hilos::after,
+    .pelicula.mirar::after,
+    .pelicula.medianoche::after {
+        width: 60px;
+        height: 60px;
+    }
+
+    .pelicula.sal::after {
+        width: 150px;
+        height: 150px;
+        top: 10%;
+        right: 10%;
+    }
+
+    .sedes {
+        padding: 0;
+    }
+
+    .containers-sedes {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .container-sede {
+        flex: none;
+        padding: 20px;
+    }
+
+    footer {
+        padding: 32px 4%;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .footer-content {
+        width: 100%;
     }
 }
