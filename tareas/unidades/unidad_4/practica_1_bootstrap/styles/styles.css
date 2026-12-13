@@ -1,0 +1,118 @@
+header {
+    /* Con esto oscurezco la iamgen, es un degradado oscuro con menos opacidad y después meto la imagen */
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+        url("../images/header-background.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.image-text,
+.columns-list,
+.rows-list,
+.takeaways,
+.subscription,
+.join-us {
+    background-color: #fffaf4;
+}
+
+.imagen-fondo {
+    z-index: 1;
+    object-fit: cover;
+    filter: brightness(0.3);
+}
+
+.container-imagen-fondo {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75));
+}
+
+.content-texto-imagen-fondo {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.image-header img {
+    width: 100%;
+}
+
+.formulario {
+    text-align: justify;
+    background-color: #f5b342;
+}
+
+.boton-amarillo {
+    background-color: #f5b342;
+}
+
+.boton-amarillo:hover {
+    background-color: white;
+}
+
+.container-image img {
+    width: 100%;
+}
+
+.heading-columns,
+.heading-rows {
+    text-align: center;
+}
+
+.circle-number {
+    width: 32px;
+    height: 32px;
+    background-color: #f5b342;
+}
+
+.content-rows {
+    background-color: white;
+}
+
+.footer-content {
+    background-color: #212529;
+    color: white;
+}
+
+.footer-content a {
+    color: #f5b342;
+}
+
+.navbar {
+    background-color: #212529;
+}
+
+.links-nav a {
+    text-decoration: none;
+    color: white;
+}
+
+.heading-takeaways h1 {
+    font-weight: bolder;
+}
+
+.heading-takeaways p {
+    font-weight: lighter;
+}
+
+.container-takeaways {
+    background-color: white;
+}
+
+.container-image-takeaways {
+    background-color: antiquewhite;
+}
+
+.bi-flower3,
+.bi-key-fill,
+.bi-newspaper,
+.bi-people-fill,
+.bi-person-raised-hand,
+.bi-bar-chart-steps {
+    color: #f5b342;
+}
