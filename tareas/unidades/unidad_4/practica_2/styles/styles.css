@@ -1,0 +1,16 @@
+* {
+    font-family: 'Rubik', sans-serif;
+}
+
+.navbar-brand, .navbar-enlace, .hero-header {
+    font-weight: bold;
+}
+
+.navbar-enlace.rounded-pill, .enlace-contact {
+    color: deeppink;
+    border: 1px solid deeppink;
+}
+
+.hero-header {
+    font-size: 4rem;
+}
