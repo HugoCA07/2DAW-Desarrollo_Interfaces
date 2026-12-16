@@ -18,6 +18,10 @@
     font-size: 4rem;
 }
 
+.hero strong {
+    color: #4555d2;
+}
+
 .stadistics-numbers h1 {
     font-size: 4rem;
     font-weight: bold;
@@ -39,7 +43,63 @@
     color: #4555d2;
 }
 
-.features a {
+.features a,
+.feature a,
+.more-details.rounded-pill {
     background-color: #4555d2;
     color: white;
+}
+
+.services,
+.quote-text {
+    background-color: #f9fafe;
+}
+
+.services strong {
+    color: deeppink;
+}
+
+.services i {
+    color: deeppink;
+}
+
+.feature strong {
+    color: #4555d2;
+}
+
+.btn-quote-text {
+    background-color: deeppink;
+}
+
+.our-projects strong {
+    color: deeppink;
+}
+
+.carrousel {
+    background-color: #f9fafe;
+}
+
+.carrousel button {
+    background-color: deeppink;
+}
+
+/* Arreglito para que no se vea el fondo blacno del boton */
+.carrousel button:hover {
+    background-color: #4555d2;
+}
+
+.enviar-form.form-control {
+    background-color: #4555d2;
+}
+
+.enviar-form.form-control:hover {
+    background-color: deeppink;
+}
+
+footer {
+    background-color: #f9fafe;
+}
+
+.social-icons i {
+    color: #191e47;
 }
